@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
@@ -9,83 +8,53 @@
     android:padding="20dp"
     android:gravity="center_horizontal">
 
-
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="לזכרו של ענר שפירא ז״ל"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#B8860B"
-        android:gravity="center"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="12dp" />
-
-
-    <ImageView
-        android:id="@+id/ivMemoryImg"
-        android:layout_width="match_parent"
-        android:layout_height="210dp"
-        android:layout_marginBottom="14dp"
-        android:scaleType="centerCrop"
-        android:src=""
-        android:alpha="0.95"
-        android:contentDescription="תמונת זיכרון לגיבור ענר שפירא ז״ל" />
-
-
-    <TextView
-        android:id="@+id/tvSubTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="גיבור ישראל שהציל חיים במיגונית"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        android:textColor="#212121"
-        android:gravity="center"
-        android:layout_marginBottom="12dp" />
-
-
-    <TextView
-        android:id="@+id/tvDescription"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:text="סמ״ר ענר אליקים שפירא ז״ל, לוחם בסיירת נח״ל, גילה אומץ רב כשמחבלים תקפו את המיגונית שבה שהה, ענר עמד בפתחה של המיגונית בידיים חשופות, והדף שוב ושוב את הרימונים שהושלכו פנימה והציל את חייהם של האנשים שהיו במגינות, עד שנפל בקרב. ענר תמיד יזכר כאדם גיבור ואמיץ."
-        android:textSize="14sp"
-        android:textColor="#333333"
-        android:background="#F5F5F5"
-        android:padding="16dp"
-        android:layout_margin="6dp"
-        android:gravity="top|start" />
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:padding="8dp"
-        android:layout_gravity="bottom">
-
         <TextView
-            android:id="@+id/tvQuote"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="״אין אהבה גדולה מאשר למסור את הנפש למען חבריך״"
-            android:textSize="13sp"
-            android:textStyle="italic"
-            android:textColor="#B8860B"
-            android:gravity="center" />
+            android:text="נחש את המספר בין 1-100"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"
+            android:layout_marginTop="24dp"/>
 
+    <EditText
+        android:id="@+id/etGuess"
+        android:layout_width="374dp"
+        android:layout_height="70dp"
+        android:layout_marginBottom="16dp"
+        android:hint="הזן מספר"
+        android:inputType="number"
+        android:textAlignment="center" />
 
+    <Button
+        android:id="@+id/btnCheck"
+        android:layout_width="183dp"
+        android:layout_height="81dp"
+        android:layout_marginBottom="24dp"
+        android:text="נחש" />
 
-    </LinearLayout>
+        <TextView
+            android:id="@+id/tvFeedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="18sp"
+            android:textColor="#000000"
+            android:textAlignment="center"
+            android:layout_marginBottom="16dp"/>
 
-    <Switch
-        android:id="@+id/sw1"
-        android:layout_width="119dp"
-        android:layout_height="9dp"
-        android:text="Switch" />
+    <TextView
+        android:id="@+id/tvCounter"
+        android:layout_width="134dp"
+        android:layout_height="48dp"
+        android:layout_marginBottom="32dp"
+        android:text="ניסיונות: 0"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnNewGame"
+        android:layout_width="184dp"
+        android:layout_height="90dp"
+        android:text="משחק חדש" />
 
 </LinearLayout>

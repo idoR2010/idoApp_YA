@@ -1,47 +1,84 @@
 package com.katza.idor_firstapp_ya;
-
-
-import static android.view.View.INVISIBLE;
-import static android.view.View.VISIBLE;
-
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
-import android.widget.CompoundButton;
-import android.widget.Toast;
-
-import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
+import android.widget.EditText;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button btnFB,btnSF;
+    private EditText etGuess;
+    private Button btnCheck, btnNewGame;
+    private TextView tvFeedback, tvCounter;
+
+    private int secretNumber;
+    private int counter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        // קישור המשתנים לרכיבים ב-XML לפי ה-ID שלהם
+        etGuess = findViewById(R.id.etGuess);
+        btnCheck = findViewById(R.id.btnCheck);
+        btnNewGame = findViewById(R.id.btnNewGame);
+        tvFeedback = findViewById(R.id.tvFeedback);
+        tvCounter = findViewById(R.id.tvCounter);
+
+        // אתחול המשחק בפעם הראשונה עם פתיחת האפליקציה
+        startNewGame();
+
+        // מאזין ללחיצה על כפתור "בדוק ניחוש"
+        btnCheck.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                checkGuess();
+            }
+        });
+
+
+        btnNewGame.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startNewGame();
+            }
         });
     }
 
-        @Override
-        public void onCheckChanged(@NonNull CompoundButton compoundButton, boolean b)
-        {
-            if(b) {
-                btnFB.setVisibility(VISIBLE);
-                Toast.makeText(this, "true", Toast.LENGTH_SHORT).show();
-            }else {
-                btnSF.setVisibility(INVISIBLE);
-                Toast.makeText(this, "false", Toast.LENGTH_SHORT).show();
-            }
+    // פעולה שאחראית לאתחל משחק חדש
+    private void startNewGame() {
+        Random r = new Random();
+        secretNumber = r.nextInt(100)+1;
+
+        counter = 0;
+        tvCounter.setText("ניסיונות: " + counter);
+
+        tvFeedback.setText("נחש את המספר שהוגרל");
+        etGuess.setText("");
+
+        btnCheck.setEnabled(true);
+    }
+
+    private void checkGuess() {
+        // קליטת הטקסט והמרתו למספר שלם
+        String guessText = etGuess.getText().toString();
+        int guess = Integer.parseInt(guessText);
+
+        counter++;
+        tvCounter.setText("ניסיונות: " + counter);
+
+        if (guess > secretNumber) {
+            tvFeedback.setText("המספר גדול מדי");
+        }
+        else if (guess < secretNumber) {
+            tvFeedback.setText("המספר קטן מדי");
+        }
+        else {
+            tvFeedback.setText("ניחשת את המספר ב " + counter + " ניסיונות!");
+            btnCheck.setEnabled(false);
         }
     }
 }
