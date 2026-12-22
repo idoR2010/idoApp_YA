@@ -58,6 +58,7 @@ public class MainActivity extends AppCompatActivity {
 
         tvFeedback.setText("נחש את המספר שהוגרל");
         etGuess.setText("");
+        tvFeedback.setTextColor(Color.BLACK); // חזרה לצבע רגיל
 
         btnCheck.setEnabled(true);
     }
@@ -70,15 +71,36 @@ public class MainActivity extends AppCompatActivity {
         counter++;
         tvCounter.setText("ניסיונות: " + counter);
 
+        // חישוב מרחק בין מספר מוגרל לניחוש
+        int distance = Math.abs(secretNumber - guess);
+
         if (guess > secretNumber) {
+            tvFeedback.setTextColor(Color.RED);
             tvFeedback.setText("המספר גדול מדי");
         }
         else if (guess < secretNumber) {
+            tvFeedback.setTextColor(Color.RED);
             tvFeedback.setText("המספר קטן מדי");
         }
+        else if (counter > 10) {
+            tvFeedback.setText("הפסדת המספר שהוגרל הוא: " + secretNumber);
+            tvFeedback.setTextColor(Color.RED); // צבע אדום
+            btnCheck.setEnabled(false); // עצירת המשחק
+        }
         else {
+            tvFeedback.setTextColor(Color.parseColor("#008000")); // צבע ירוק
             tvFeedback.setText("ניחשת את המספר ב " + counter + " ניסיונות!");
             btnCheck.setEnabled(false);
+        }
+        String hotCold = "";
+        if(distance>=1 && distance<=5) {
+            hotCold="רותח";
+        } else if (distance>=6 && distance<=10) {
+            hotCold = "חם";
+        } else if (distance>=11 && distance<=20) {
+            hotCold="קר";
+        } else if (distance<20) {
+            hotCold="קפוא";
         }
     }
 }
